@@ -51,7 +51,7 @@ export const event = {
     /** 住所: 公式情報で確認できてから入力。空欄なら非表示 */
     address: '',
     /** Googleマップ「共有 > 地図を埋め込む」のiframe src。空欄なら地図は非表示 */
-    mapEmbedUrl: '',
+    mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13127.57243766841!2d133.90465830973142!3d34.6574023169579!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x355407003fcbdbf3%3A0xffc33ab43525b007!2z44ix5bGx6Zm95paw6IGe56S-IOacrOekvg!5e0!3m2!1sja!2sjp!4v1797820806061!5m2!1sja!2sjp',
     /** Googleマップで開くURL。空欄なら下の mapQuery から検索リンクを作る */
     mapUrl: '',
     mapQuery: '山陽新聞社 本社',

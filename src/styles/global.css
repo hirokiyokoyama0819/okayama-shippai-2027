@@ -520,3 +520,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* タイトルロゴと日付ステッカーが重なりすぎないよう、中間幅のPCではロゴを少し小さくする */
 @media (min-width: 900px) and (max-width: 1300px) { .hl-img { width: min(calc(100vw - 340px), 118vh); margin-left: 0; } }
+
+/* 地図を横に並べるときは、会場名の折り返しを避けて少し小さくする */
+@media (min-width: 900px) { .access-grid--map .venue-name { font-size: clamp(40px, 5.2vw, 76px); } }
