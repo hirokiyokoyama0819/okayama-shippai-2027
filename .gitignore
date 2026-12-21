@@ -1,0 +1,12 @@
+# ビルド成果物・依存
+node_modules/
+dist/
+.astro/
+.netlify/
+.env
+.env.*
+.DS_Store
+
+# 下書き・未公開素材（公開リポジトリに上げない）
+# 未公開の写真・個人情報・原本画像はここに置きます
+drafts/
