@@ -1,0 +1,23 @@
+---
+import { keywords } from '../config/event';
+const rowA = keywords;
+const rowB = [...keywords].reverse();
+---
+<section class="keywords" aria-labelledby="kw-h">
+  <div class="wrap">
+    <h2 class="kw-title" id="kw-h">どんな失敗も、<span>挑戦の証。</span></h2>
+    <button class="kw-toggle" id="kw-toggle" type="button" aria-pressed="false" aria-controls="kw-rows">❚❚ 止める</button>
+  </div>
+  <div class="kw-rows" id="kw-rows">
+    <div class="kw-row" aria-hidden="true">
+      {[...rowA, ...rowA].map((k) => <span class="kw-chip">{k}</span>)}
+    </div>
+    <div class="kw-row kw-row--rev" aria-hidden="true">
+      {[...rowB, ...rowB].map((k) => <span class="kw-chip">{k}</span>)}
+    </div>
+  </div>
+  <ul class="wrap kw-static" aria-label="失敗のキーワード">
+    {keywords.map((k) => <li class="kw-chip">{k}</li>)}
+  </ul>
+  <p class="sr-only">大人にも学生にも身近な失敗があります：{keywords.join('、')}</p>
+</section>

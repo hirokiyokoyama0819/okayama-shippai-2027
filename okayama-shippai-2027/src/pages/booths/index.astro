@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BoothCard from '../../components/BoothCard.astro';
+import EntryButton from '../../components/EntryButton.astro';
+import { getBooths } from '../../lib/content';
+const booths = await getBooths();
+const cats = [...new Set(booths.map((b) => b.data.category))];
+---
+<Layout title="BOOTH ブース発表" description="OKAYAMA 失敗の日 2027 のブース発表一覧。企業、学校、学生、地域団体など、大人と学生が混ざり合うブース。" current="booths">
+  <header class="page-hero" style="background:var(--c-pink);color:var(--c-white)">
+    <div class="wrap" style="padding-inline:0">
+      <h1 class="sec-en">Booth</h1>
+      <p class="page-hero-jp">ブース発表</p>
+      <p class="page-hero-jp" style="font-size:clamp(16px,2.4vw,26px);margin-top:10px"><span class="tape" style="color:var(--c-black)">大人＆学生ブース</span></p>
+      <p class="page-hero-sub" style="color:var(--c-black)">大人も学生も、失敗を持ち寄って。</p>
+    </div>
+  </header>
+  <div class="list-section booth" style="background:var(--c-white)">
+    <div class="wrap">
+      {booths.length > 0 ? (
+        <>
+          {cats.length > 1 && (
+            <div class="filter" id="booth-filter" role="group" aria-label="カテゴリーで絞り込み">
+              <button type="button" data-cat="all" aria-pressed="true">すべて</button>
+              {cats.map((c) => <button type="button" data-cat={c} aria-pressed="false">{c}</button>)}
+            </div>
+          )}
+          <div class="cards cards--3" data-booth-list>{booths.map((b, i) => <BoothCard entry={b} index={i} />)}</div>
+        </>
+      ) : (
+        <div class="coming"><b>COMING SOON</b><span>ブース情報は順次公開！</span></div>
+      )}
+      <div class="more"><EntryButton big /></div>
+    </div>
+  </div>
+</Layout>

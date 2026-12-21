@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { href } from '../lib/url';
+---
+<Layout title="404 ページが見つかりません" noindex>
+  <section class="nf">
+    <div>
+      <p class="nf-404" aria-hidden="true">404</p>
+      <p>ページを見つけることに<br />失敗しました。</p>
+      <p class="shout">失敗おめでとう！</p>
+      <p>もう一度、挑戦してみよう。</p>
+      <p style="margin-top:28px"><a class="btn btn--big" href={href('')}>TOPページに戻る</a></p>
+    </div>
+  </section>
+</Layout>

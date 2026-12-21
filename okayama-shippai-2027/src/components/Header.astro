@@ -1,0 +1,52 @@
+---
+import { href } from '../lib/url';
+import { entryInfo } from '../lib/entry';
+interface Props { current?: 'home' | 'speakers' | 'booths' | ''; sub?: boolean }
+const { current = '', sub = false } = Astro.props;
+const e = entryInfo();
+const nav = [
+  { en: 'HOME', ja: 'トップ', href: href(''), key: 'home' },
+  { en: 'ABOUT', ja: '失敗の日とは', href: href('#about') },
+  { en: 'SPEAKERS', ja: 'ステージ発表', href: href('speakers/'), key: 'speakers' },
+  { en: 'BOOTH', ja: 'ブース発表', href: href('booths/'), key: 'booths' },
+  { en: 'PROGRAM', ja: 'プログラム', href: href('#program') },
+  { en: 'ACCESS', ja: 'アクセス', href: href('#access') },
+];
+---
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class:list={['site-header', { 'is-sub': sub }]} id="site-header">
+  <div class="header-inner">
+    <a class="logo" href={href('')} aria-label="OKAYAMA 失敗の日 2027 トップへ">
+      <span class="logo-en"><i>O</i>KAYAMA</span><span class="logo-jp">失敗の日</span><span class="logo-year">2027</span>
+    </a>
+    <nav class="nav" aria-label="メインメニュー">
+      <ul class="nav-list">
+        {nav.map((n) => (
+          <li><a class="nav-link" href={n.href} aria-current={n.key && n.key === current ? 'page' : undefined}><b>{n.en}</b><small>{n.ja}</small></a></li>
+        ))}
+        <li>
+          {e.canLink ? (
+            <a class="nav-link nav-link--entry" href={e.url} target="_blank" rel="noopener noreferrer"><b>ENTRY</b><small>参加申込</small></a>
+          ) : (
+            <span class="nav-link nav-link--entry" aria-disabled="true"><b>ENTRY</b><small>{e.short}</small></span>
+          )}
+        </li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="drawer" id="drawer" hidden>
+  <ul class="drawer-list">
+    {nav.map((n) => (<li><a href={n.href}><b>{n.en}</b><small>{n.ja}</small></a></li>))}
+    <li>
+      {e.canLink ? (
+        <a href={e.url} target="_blank" rel="noopener noreferrer"><b style="color:var(--c-pink)">ENTRY</b><small>参加申込</small></a>
+      ) : (
+        <a aria-disabled="true"><b style="color:#777">ENTRY</b><small>{e.short}</small></a>
+      )}
+    </li>
+  </ul>
+</div>

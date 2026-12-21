@@ -1,0 +1,50 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SpeakerCard from '../../components/SpeakerCard.astro';
+import EntryButton from '../../components/EntryButton.astro';
+import { getSpeakers } from '../../lib/content';
+const all = await getSpeakers();
+const adult = all.filter((s) => s.data.category === 'adult');
+const student = all.filter((s) => s.data.category === 'student');
+---
+<Layout title="SPEAKERS ステージ発表" description="OKAYAMA 失敗の日 2027 のステージ発表者一覧。大人の失敗発表と、中学生・高校生・大学生の失敗発表。" current="speakers">
+  <header class="page-hero">
+    <div class="wrap" style="padding-inline:0">
+      <h1 class="sec-en">Speakers</h1>
+      <p class="page-hero-jp">ステージ発表</p>
+      <p class="page-hero-sub">語る人が主役。どんな失敗を聞けるかな。</p>
+      <nav class="jump" aria-label="カテゴリー">
+        <a href="#adult">01 大人の失敗発表</a>
+        <a href="#student">02 学生の失敗発表</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="list-section speakers">
+    <div class="wrap">
+      <div class="cat-block" id="adult">
+        <div class="cat-head">
+          <span class="cat-no" aria-hidden="true">01</span>
+          <span class="cat-en">ADULT SPEAKERS</span>
+          <h2 class="cat-jp">大人の失敗発表</h2>
+          <p class="cat-copy">社長だって、失敗する。</p>
+        </div>
+        {adult.length > 0
+          ? <div class="cards cards--sp1">{adult.map((s, i) => <SpeakerCard entry={s} index={i} />)}</div>
+          : <div class="coming"><b>COMING SOON</b><span>登壇者は順次公開！</span></div>}
+      </div>
+      <div class="cat-block" id="student">
+        <div class="cat-head">
+          <span class="cat-no" aria-hidden="true">02</span>
+          <span class="cat-en">STUDENT SPEAKERS</span>
+          <h2 class="cat-jp">学生の失敗発表</h2>
+          <p class="cat-copy">挑戦の数だけ、失敗がある。</p>
+        </div>
+        {student.length > 0
+          ? <div class="cards cards--sp1">{student.map((s, i) => <SpeakerCard entry={s} index={i + 1} />)}</div>
+          : <div class="coming"><b>COMING SOON</b><span>登壇者は順次公開！</span></div>}
+      </div>
+      <div class="more"><EntryButton big /></div>
+    </div>
+  </div>
+</Layout>

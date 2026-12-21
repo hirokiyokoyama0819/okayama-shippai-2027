@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BoothCard from '../../components/BoothCard.astro';
+import EntryButton from '../../components/EntryButton.astro';
+import { event } from '../../config/event';
+import { getBooths } from '../../lib/content';
+import { href, absUrl } from '../../lib/url';
+import { shareLinks } from '../../lib/share';
+
+export async function getStaticPaths() {
+  const all = await getBooths();
+  return all.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props as { entry: any; all: any[] };
+const d = entry.data;
+const body = entry.body?.trim() ?? '';
+const url = absUrl(`booths/${d.slug}/`);
+const share = shareLinks(url, `${d.title}｜${event.name}`);
+const others = all.filter((s) => s.data.slug !== d.slug).slice(0, 3);
+const desc = d.summary || `${d.organization}のブース「${d.title}」。${event.name}`;
+const links = [['Webサイト', d.website], ['Instagram', d.instagram], ['X', d.x]].filter(([, v]) => v);
+---
+<Layout title={`${d.title}｜${d.organization}`} description={desc} ogImage={d.ogImage} current="booths">
+  <article class="detail">
+    <div class="wrap">
+      <p class="crumb"><a href={href('booths/')}>← ブース一覧に戻る</a></p>
+      <div class="detail-grid">
+        <div class="detail-photo">
+          <div class="pic">
+            {d.image
+              ? <img src={href(`images/booths/${d.image}`)} alt={`${d.title}の写真`} />
+              : <div class="ph" style="--ph-bg:var(--c-pink)"><span class="ph-char" aria-hidden="true">失</span><span class="ph-label">PHOTO 仮</span></div>}
+          </div>
+        </div>
+        <div>
+          <span class="badge">{d.category}{d.sample ? '（サンプル）' : ''}</span>
+          <h1 class="detail-title"><span>{d.title}</span></h1>
+          <div class="detail-who">
+            {d.organization && <p class="nm">{d.organization}</p>}
+            {d.members && <p class="og">{d.members}</p>}
+          </div>
+          {d.tags.length > 0 && <ul class="hashtags" aria-label="失敗のキーワード">{d.tags.map((t: string) => <li>#{t}</li>)}</ul>}
+
+          {d.summary && <section class="dsec"><h2>ABOUT<small>活動内容</small></h2><p>{d.summary}</p></section>}
+          {d.failure && <section class="dsec"><h2>FAILURE<small>どんな失敗をしたのか</small></h2><p>{d.failure}</p></section>}
+          {d.experience && <section class="dsec"><h2>EXPERIENCE<small>ブースで体験できること</small></h2><p>{d.experience}</p></section>}
+          {body && <section class="dsec"><h2>DETAIL<small>詳しく</small></h2><p>{body}</p></section>}
+          {d.message && <section class="dsec"><h2>MESSAGE<small>来場者へのメッセージ</small></h2><p>{d.message}</p></section>}
+          {d.gallery.length > 0 && (
+            <section class="dsec"><h2>PHOTOS<small>活動写真</small></h2>
+              <div class="gallery">{d.gallery.map((g: string) => <img src={href(`images/booths/${g}`)} alt="" loading="lazy" />)}</div>
+            </section>
+          )}
+          {links.length > 0 && (
+            <section class="dsec"><h2>LINKS<small>関連リンク</small></h2>
+              <div class="links-row">{links.map(([l, v]) => <a href={v as string} target="_blank" rel="noopener noreferrer">{l}</a>)}</div>
+            </section>
+          )}
+          <section class="dsec"><h2>SHARE<small>シェア</small></h2>
+            <div class="share">
+              <a href={share.x} target="_blank" rel="noopener noreferrer">Xでシェア</a>
+              <a href={share.line} target="_blank" rel="noopener noreferrer">LINEで送る</a>
+              <a href={share.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+              <button type="button" data-copy={url}>URLをコピー</button>
+            </div>
+          </section>
+          <div class="detail-cta"><EntryButton /> <a class="btn btn--ghost" href={href('booths/')}>一覧に戻る</a></div>
+        </div>
+      </div>
+    </div>
+  </article>
+  {others.length > 0 && (
+    <section class="others booth">
+      <div class="wrap"><h2>Other Booths</h2>
+        <div class="cards cards--others">{others.map((s, i) => <BoothCard entry={s} index={i} />)}</div>
+      </div>
+    </section>
+  )}
+</Layout>

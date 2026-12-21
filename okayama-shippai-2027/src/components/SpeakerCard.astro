@@ -1,0 +1,19 @@
+---
+import { href } from '../lib/url';
+interface Props { entry: any; index?: number }
+const { entry, index = 0 } = Astro.props;
+const d = entry.data;
+const colors = ['#00adcc', '#f83260', '#005a9e', '#111111'];
+---
+<a class="card reveal" href={href(`speakers/${d.slug}/`)} style={`--d:${(index % 4) * 0.08}s`}>
+  {d.sample && <span class="sample-flag">SAMPLE</span>}
+  <div class="card-img">
+    {d.image
+      ? <img src={href(`images/speakers/${d.image}`)} alt={`${d.name}の写真`} loading="lazy" decoding="async" />
+      : <div class="ph" style={`--ph-bg:${colors[index % 4]}`}><span class="ph-char" aria-hidden="true">失</span><span class="ph-label">PHOTO 仮</span></div>}
+  </div>
+  <p class="card-title">{d.title}</p>
+  <p class="card-name">{d.name}</p>
+  <p class="card-org">{[d.organization, d.position].filter(Boolean).join(' / ')}</p>
+  {d.tags.length > 0 && <p class="card-tags">{d.tags.slice(0, 2).map((t: string) => <span>#{t}</span>)}</p>}
+</a>

@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import { event } from '../config/event';
+import { href, absUrl } from '../lib/url';
+import { entryInfo } from '../lib/entry';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string; // public/ 配下のパス（例 images/ogp/default.png）。空なら共通OGP
+  page?: 'top' | 'sub';
+  current?: 'home' | 'speakers' | 'booths' | '';
+  jsonLd?: object | null;
+  noindex?: boolean;
+}
+const {
+  title,
+  description = `${event.copy.main}${event.copy.sub} ${event.date.labelJa} ${event.date.start}〜${event.date.end}、${event.venue.name} ${event.venue.room}。参加無料。${event.produced}。`,
+  ogImage = '',
+  page = 'sub',
+  current = '',
+  jsonLd = null,
+  noindex = false,
+} = Astro.props;
+const fullTitle = title ? `${title} | ${event.name}` : `${event.name} | ${event.copy.main}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:4321').href;
+const og = absUrl(ogImage || event.ogpDefault);
+const e = entryInfo();
+const fontsHref = 'https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap';
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+    <meta name="theme-color" content="#f83260" />
+    <meta property="og:type" content={page === 'top' ? 'website' : 'article'} />
+    <meta property="og:site_name" content={event.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontsHref} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body data-page={page} id="top">
+    <Header current={current} sub={page === 'sub'} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <div class="sp-entry" id="sp-entry">
+      {e.canLink ? (
+        <a href={e.url} target="_blank" rel="noopener noreferrer">参加申込はこちら<em>参加無料</em></a>
+      ) : (
+        <span aria-disabled="true">{e.button}</span>
+      )}
+    </div>
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

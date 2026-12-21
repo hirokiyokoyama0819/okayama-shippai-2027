@@ -1,0 +1,34 @@
+---
+import { event } from '../config/event';
+import { href } from '../lib/url';
+---
+<section class="section message" id="message" aria-labelledby="message-h">
+  <div class="wrap">
+    <h2 class="message-big reveal scribble-host" id="message-h"><span>「失敗おめでとう！」</span></h2>
+    <div class="message-grid">
+      <div class="message-body">
+        <p class="reveal">何かに挑戦したからこそ、<br />失敗がある。</p>
+        <p class="reveal">うまくいかなかったこと。<br />思い描いた通りにならなかったこと。<br />誰かとぶつかったこと。<br />思い切って一歩を踏み出したこと。</p>
+        <p class="reveal">そんな一人ひとりの挑戦を、<br />みんなで讃え合う一日。</p>
+        <p class="message-concept reveal">
+          <span>{event.copy.concept[0]}</span>
+          <span class="scribble">{event.copy.concept[1]}</span>
+        </p>
+      </div>
+      <div class="collage" aria-label="過去の失敗の日の写真（仮素材を含む）">
+        <figure class="polaroid reveal" style="--w:62%; --r:-4deg; left:0; top:0">
+          <div class="pic"><img src={href('images/about/group-polaroid.webp')} alt="高梁城南高校で開かれた失敗の日の集合写真" loading="lazy" width="248" height="228" /></div>
+          <figcaption>高梁城南高校で3年目！</figcaption>
+        </figure>
+        <figure class="polaroid reveal" style="--w:46%; --r:5deg; right:0; top:34%; --d:.12s">
+          <div class="pic"><div class="ph" style="--ph-bg:var(--c-pink)"><span class="ph-char" aria-hidden="true">失</span><span class="ph-label">過去の写真を差し替え</span></div></div>
+          <figcaption>失敗、してます</figcaption>
+        </figure>
+        <figure class="polaroid reveal" style="--w:42%; --r:-2deg; left:8%; bottom:0; --d:.24s">
+          <div class="pic"><div class="ph" style="--ph-bg:var(--c-blue)"><span class="ph-char" aria-hidden="true">敗</span><span class="ph-label">イベント風景を差し替え</span></div></div>
+          <figcaption>みんなで拍手</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

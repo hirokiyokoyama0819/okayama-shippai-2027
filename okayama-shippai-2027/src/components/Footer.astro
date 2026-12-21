@@ -1,0 +1,52 @@
+---
+import { event } from '../config/event';
+import { href } from '../lib/url';
+const o = event.organizers;
+const groups = [
+  { label: '主催', items: o.host },
+  { label: '開催協力', items: o.cooperation },
+  { label: '後援', items: o.support },
+  { label: '助成', items: o.grant },
+].filter((g) => g.items.length);
+const snsLabels: Record<string, string> = { instagram: 'Instagram', x: 'X', facebook: 'Facebook', youtube: 'YouTube', line: 'LINE' };
+const sns = Object.entries(event.sns).filter(([, v]) => v);
+const links = [
+  ['HOME', href('')], ['ABOUT', href('#about')], ['SPEAKERS', href('speakers/')], ['BOOTH', href('booths/')], ['PROGRAM', href('#program')], ['ACCESS', href('#access')],
+];
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-logo" href={href('')} aria-label="トップへ">
+        <span class="fl-en"><i>O</i>KAYAMA</span>
+        <span class="fl-jp">失敗の日 2027</span>
+        <span class="fl-prod">{event.produced}</span>
+      </a>
+      <dl class="orgs">
+        {groups.map((g) => (
+          <div>
+            <dt>{g.label}</dt>
+            {g.items.map((it) => (
+              <dd>
+                {it.name}{it.note && <small>{it.note}</small>}
+                {it.logo && <img src={href(it.logo)} alt={`${it.name} ロゴ`} loading="lazy" />}
+              </dd>
+            ))}
+          </div>
+        ))}
+      </dl>
+    </div>
+    <nav class="foot-nav" aria-label="フッターメニュー">
+      {links.map(([t, u]) => <a href={u}>{t}</a>)}
+    </nav>
+    {sns.length > 0 && (
+      <div class="sns">
+        {sns.map(([k, v]) => <a href={v} target="_blank" rel="noopener noreferrer">{snsLabels[k] ?? k}</a>)}
+      </div>
+    )}
+    <div class="foot-bottom">
+      <small>{event.copyright}</small>
+      <a class="to-top" href="#top" id="to-top">▲ ページ上部へ</a>
+    </div>
+  </div>
+</footer>

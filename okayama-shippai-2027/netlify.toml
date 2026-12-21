@@ -1,0 +1,27 @@
+# Netlify 用の設定。GitHub と連携すると、push のたびに自動でビルド・公開されます。
+# （この設定は、Netlify とこのリポジトリを連携したときだけ使われます）
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# サイトのURLは Netlify が自動で環境変数 URL に入れてくれます（astro.config.mjs が読み取ります）。
+# 独自ドメインを使うときは、Netlify の画面で環境変数 SITE に https://独自ドメイン を設定してください。
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

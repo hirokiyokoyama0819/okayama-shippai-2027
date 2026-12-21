@@ -1,0 +1,32 @@
+---
+import { event } from '../config/event';
+import { program, programNote } from '../config/program';
+import { href } from '../lib/url';
+---
+<section class="section program" id="program" aria-labelledby="program-h">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <h2 class="sec-en" id="program-h">Program</h2>
+      <p class="sec-jp">当日のプログラム</p>
+    </header>
+    <p class="program-date reveal">{event.date.label}<span>{event.date.start}－{event.date.end}</span></p>
+    <ol class="tt">
+      {program.map((p, i) => (
+        <li class="tt-row reveal" style={`--d:${i * 0.07}s`}>
+          <span class="tt-no" aria-hidden="true">{p.no}</span>
+          <div>
+            <h3 class="tt-title">{p.title}</h3>
+            {p.sub && <p class="tt-sub">{p.sub}</p>}
+          </div>
+          <div class="tt-meta">
+            {p.start
+              ? <span class="tt-time">{p.start}{p.end ? `－${p.end}` : ''}</span>
+              : <span class="tt-time tt-time--tba">時刻 調整中</span>}
+            {p.link && <a class="tt-link" href={href(p.link.href)}>{p.link.label} →</a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="program-note">※{programNote}</p>
+  </div>
+</section>

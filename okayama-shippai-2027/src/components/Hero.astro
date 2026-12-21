@@ -1,0 +1,43 @@
+---
+import { event } from '../config/event';
+import { href } from '../lib/url';
+import EntryButton from './EntryButton.astro';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-sky" aria-hidden="true"></div>
+  <img class="hero-castle" src={href('images/main/castle.webp')} alt="" width="279" height="215" aria-hidden="true" />
+  <div class="hero-inner">
+    <p class="hero-venue tape in">会場：{event.venue.name} {event.venue.room}</p>
+    <p class="hero-copy in">{event.copy.main}<br />{event.copy.sub}</p>
+
+    <h1 class="hero-logo" id="hero-title">
+      <span class="sr-only">{event.name}</span>
+      <img class="hl-img in" src={href('images/main/logo.webp')} alt="" width="1700" height="842" aria-hidden="true" />
+      <span class="hl-year in" aria-hidden="true">{event.year}</span>
+    </h1>
+    <p class="hero-produced tape in">Produced by <b>高梁城南高校</b></p>
+
+    <div class="hero-stage">
+      <figure class="hero-photo in" style="--r0:-3deg">
+        <img src={href('images/main/tshirt.webp')} alt="水色の「失敗おめでとう 高梁城南高校」Tシャツ" width="736" height="358" />
+        <figcaption>合言葉は「失敗おめでとう！」</figcaption>
+      </figure>
+
+      <div class="date-sticker" role="group" aria-label={`開催日時 ${event.date.labelJa} ${event.date.start}から${event.date.end}`}>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 57C38 65 60 63 62 40C64 20 48 3 32 0C16 3 0 20 2 40C4 63 26 65 32 57Z" fill="#f83260" transform="translate(0 0)" /></svg>
+        <div class="ds-body">
+          <span class="ds-year">{event.year}</span>
+          <span class="ds-date">1.31<i>日</i></span>
+          <span class="ds-time">{event.date.start}－{event.date.end}</span>
+          <span class="ds-free">参加{event.fee}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-actions in">
+      <EntryButton big />
+      <small style="font-weight:700">{event.venue.name} {event.venue.room}／参加{event.fee}</small>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#message" aria-label="下へスクロール">SCROLL</a>
+</section>

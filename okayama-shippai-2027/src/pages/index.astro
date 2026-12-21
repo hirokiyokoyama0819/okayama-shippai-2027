@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { event } from '../config/event';
+import { href } from '../lib/url';
+import { getSpeakers, getBooths } from '../lib/content';
+import Hero from '../components/Hero.astro';
+import Message from '../components/Message.astro';
+import About from '../components/About.astro';
+import Keywords from '../components/Keywords.astro';
+import SpeakerCard from '../components/SpeakerCard.astro';
+import BoothCard from '../components/BoothCard.astro';
+import Program from '../components/Program.astro';
+import Access from '../components/Access.astro';
+import EntrySection from '../components/EntrySection.astro';
+
+const speakers = (await getSpeakers()).filter((s) => s.data.featured);
+const adult = speakers.filter((s) => s.data.category === 'adult').slice(0, 4);
+const student = speakers.filter((s) => s.data.category === 'student').slice(0, 4);
+const booths = (await getBooths()).filter((b) => b.data.featured).slice(0, 6);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: event.name,
+  startDate: `${event.date.iso}T${event.date.start}:00+09:00`,
+  endDate: `${event.date.iso}T${event.date.end}:00+09:00`,
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  isAccessibleForFree: true,
+  description: `${event.copy.main}${event.copy.sub}`,
+  location: { '@type': 'Place', name: `${event.venue.name} ${event.venue.room}`, ...(event.venue.address ? { address: event.venue.address } : {}) },
+  organizer: event.organizers.host.map((o) => ({ '@type': 'Organization', name: o.name })),
+};
+---
+<Layout page="top" current="home" jsonLd={jsonLd}>
+  <Hero />
+  <Message />
+  <About />
+  <Keywords />
+
+  <section class="section speakers" id="speakers" aria-labelledby="speakers-h">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <h2 class="sec-en" id="speakers-h">Speakers</h2>
+        <p class="sec-jp">ステージ発表</p>
+      </header>
+
+      <div class="cat-block" id="adult">
+        <div class="cat-head reveal">
+          <span class="cat-no" aria-hidden="true">01</span>
+          <span class="cat-en">ADULT SPEAKERS</span>
+          <h3 class="cat-jp">大人の失敗発表</h3>
+          <p class="cat-copy">社長だって、失敗する。</p>
+        </div>
+        {adult.length > 0
+          ? <div class="cards cards--sp1">{adult.map((s, i) => <SpeakerCard entry={s} index={i} />)}</div>
+          : <div class="coming reveal"><b>COMING SOON</b><span>登壇者は順次公開！</span></div>}
+      </div>
+
+      <div class="cat-block" id="student">
+        <div class="cat-head reveal">
+          <span class="cat-no" aria-hidden="true">02</span>
+          <span class="cat-en">STUDENT SPEAKERS</span>
+          <h3 class="cat-jp">学生の失敗発表</h3>
+          <p class="cat-copy">挑戦の数だけ、失敗がある。</p>
+        </div>
+        {student.length > 0
+          ? <div class="cards cards--sp1">{student.map((s, i) => <SpeakerCard entry={s} index={i + 1} />)}</div>
+          : <div class="coming reveal"><b>COMING SOON</b><span>登壇者は順次公開！</span></div>}
+      </div>
+
+      <div class="more reveal"><a class="btn" href={href('speakers/')}><span>すべてのステージ発表を見る</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a></div>
+    </div>
+  </section>
+
+  <section class="section booth" id="booth" aria-labelledby="booth-h">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <h2 class="sec-en" id="booth-h">Booth</h2>
+        <p class="sec-jp">ブース発表</p>
+      </header>
+      <p class="booth-sub reveal">大人＆学生ブース</p>
+      <p class="booth-lead reveal">大人も学生も、失敗を持ち寄って。<br />一人ひとりの挑戦の裏側を、もっと近くで、もっと気軽に語り合う。</p>
+      {booths.length > 0
+        ? <div class="cards cards--3">{booths.map((b, i) => <BoothCard entry={b} index={i} />)}</div>
+        : <div class="coming reveal"><b>COMING SOON</b><span>ブース情報は順次公開！</span></div>}
+      <div class="more reveal"><a class="btn" href={href('booths/')}><span>すべてのブースを見る</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a></div>
+    </div>
+  </section>
+
+  <Program />
+  <Access />
+  <EntrySection />
+</Layout>

@@ -1,0 +1,37 @@
+---
+import { event } from '../config/event';
+const v = event.venue;
+const mapUrl = v.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.mapQuery || `${v.name}`)}`;
+const hasDetails = v.address || v.transit.length > 0 || v.parking;
+---
+<section class="section access" id="access" aria-labelledby="access-h">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <h2 class="sec-en" id="access-h">Access</h2>
+      <p class="sec-jp">会場アクセス</p>
+    </header>
+    <div class:list={['access-grid', { 'access-grid--map': !!v.mapEmbedUrl }]}>
+      <div class="reveal">
+        <p class="venue-name"><span>{v.name}</span><span>{v.room}</span></p>
+        {hasDetails && (
+          <dl class="access-list">
+            {v.address && <div><dt>ADDRESS</dt><dd>{v.address}</dd></div>}
+            {v.transit.length > 0 && <div><dt>TRANSIT</dt>{v.transit.map((t) => <dd>{t}</dd>)}</div>}
+            {v.parking && <div><dt>PARKING</dt><dd>{v.parking}</dd></div>}
+          </dl>
+        )}
+        <div class="access-btns">
+          <a class="btn btn--ghost" href={mapUrl} target="_blank" rel="noopener noreferrer">
+            <span>Googleマップで開く</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+          </a>
+        </div>
+      </div>
+      {v.mapEmbedUrl && (
+        <div class="map-frame reveal" style="--d:.1s">
+          <iframe src={v.mapEmbedUrl} title={`${v.name}の地図`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+---
+import { event } from '../config/event';
+import { entryInfo } from '../lib/entry';
+import EntryButton from './EntryButton.astro';
+const e = entryInfo();
+---
+<section class="section entry" id="entry" aria-labelledby="entry-h">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <h2 class="sec-en" id="entry-h" style="color:var(--c-white);-webkit-text-stroke:3px var(--c-black)">Entry</h2>
+    </header>
+    <p class="entry-big reveal"><span>あなたの挑戦にも、</span><span>「失敗おめでとう！」</span></p>
+    <p class="entry-info reveal" style="--d:.1s">
+      <span>{event.date.labelJa}</span>
+      <span>{event.date.start}〜{event.date.end}</span>
+      <span>{event.venue.name} {event.venue.room}</span>
+      <em>参加{event.fee}</em>
+    </p>
+    <div class="entry-cta reveal" style="--d:.2s">
+      <EntryButton big />
+      <p class="entry-note">{e.note}</p>
+    </div>
+  </div>
+</section>

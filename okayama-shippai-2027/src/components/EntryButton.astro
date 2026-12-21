@@ -1,0 +1,17 @@
+---
+/** 申込ボタン。受付状況（preparing/open/closed/finished）は src/config/event.ts の entry.status だけで切り替わります */
+import { entryInfo } from '../lib/entry';
+interface Props { big?: boolean; ghost?: boolean; }
+const { big = false, ghost = false } = Astro.props;
+const e = entryInfo();
+const cls = ['btn', big && 'btn--big', ghost && 'btn--ghost'].filter(Boolean).join(' ');
+---
+{e.canLink ? (
+  <a class={cls} href={e.url} target="_blank" rel="noopener noreferrer">
+    <span>{e.button}</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+    <span class="sr-only">（新しいタブで開きます）</span>
+  </a>
+) : (
+  <span class={cls} aria-disabled="true" role="link">{e.button}</span>
+)}
