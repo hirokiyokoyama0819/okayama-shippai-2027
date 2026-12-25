@@ -75,3 +75,19 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
     setTimeout(() => (b.textContent = 'URLをコピー'), 2000);
   });
 });
+
+// 動画: 再生ボタンを押すまで外部サービスを読み込まない
+document.querySelectorAll<HTMLButtonElement>('button.video-play[data-embed]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const { embed, id = '', title = '動画' } = btn.dataset;
+    const ifr = document.createElement('iframe');
+    ifr.src = embed === 'youtube'
+      ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
+      : `https://www.instagram.com/reel/${id}/embed`;
+    ifr.title = title;
+    ifr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    ifr.allowFullscreen = true;
+    ifr.referrerPolicy = 'strict-origin-when-cross-origin';
+    btn.replaceWith(ifr);
+  });
+});

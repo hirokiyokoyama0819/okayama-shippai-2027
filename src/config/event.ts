@@ -77,12 +77,12 @@ export const event = {
       { name: '高梁100challenge（備中高梁会議）' },
     ] as Org[],
     cooperation: [
-      { name: '岡山県立高梁城南高等学校' },
-      { name: 'JONANホールディングス株式会社' },
+      { name: '岡山県立高梁城南高等学校', logo: 'images/logos/takahashi-jonan.webp' },
+      { name: 'JONANホールディングス株式会社', logo: 'images/logos/jonan-holdings.webp' },
     ] as Org[],
     support: [
       // 正式決定したら note の行を削除してください（「後援が正式決定したので申請中を外して」でOK）
-      { name: '株式会社山陽新聞社', note: '申請中' },
+      { name: '株式会社山陽新聞社' },
     ] as Org[],
     grant: [
       { name: '公益財団法人 福武教育文化振興財団', logo: 'images/logos/fukutake.webp' },
