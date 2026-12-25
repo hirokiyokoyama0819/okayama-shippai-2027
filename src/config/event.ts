@@ -61,6 +61,15 @@ export const event = {
     parking: '',
   },
 
+  /** 実行委員長（ABOUTに紹介）。写真は public/images/about/ */
+  chair: {
+    name: '小原 大輝',
+    org: '岡山県立高梁城南高校 電気科',
+    org2: 'JONANホールディングス株式会社 CCO（最高挑戦責任者 兼 最高共創責任者）',
+    role: 'OKAYAMA 失敗の日 実行委員長',
+    image: 'images/about/chair.webp',
+  },
+
   fee: '無料',
   audience: '中学生、高校生、大学生、企業経営者、社会人、行政関係者、教育関係者、地域住民など',
 

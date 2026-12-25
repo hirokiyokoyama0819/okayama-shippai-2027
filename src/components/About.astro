@@ -1,4 +1,6 @@
 ---
+import { event } from '../config/event';
+import { href } from '../lib/url';
 ---
 <section class="section about" id="about" aria-labelledby="about-h">
   <div class="wrap">
@@ -14,7 +16,16 @@
         <p>日本では島根県の隠岐島前高校での実践を経て、岡山県立高梁城南高校では2024年から3年間にわたって取り組んできました。</p>
         <p>そして2027年、<b>高校の枠を超えて、岡山のまちへ。</b></p>
       </div>
-      <div class="reveal" style="--d:.1s"><span class="sticker">実行委員長は<br />高校生！</span></div>
+      <figure class="chair reveal" style="--d:.1s">
+        <span class="sticker">実行委員長は<br />高校生！</span>
+        <div class="chair-pic"><img src={href(event.chair.image)} alt={`${event.chair.role} ${event.chair.name}`} width="800" height="800" loading="lazy" /></div>
+        <figcaption>
+          <small>{event.chair.role}</small>
+          <b>{event.chair.name}</b>
+          <span>{event.chair.org}</span>
+          <span>{event.chair.org2}</span>
+        </figcaption>
+      </figure>
     </div>
 
     <ol class="flow" aria-label="失敗の日のあゆみ">
