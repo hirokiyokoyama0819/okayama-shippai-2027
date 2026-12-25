@@ -9,6 +9,6 @@
 export type VideoItem = { type: 'youtube' | 'instagram'; id: string; title: string; note?: string };
 
 export const videos: VideoItem[] = [
-  { type: 'youtube', id: 'FbC3JCb6zSc', title: '失敗の日の動画' },
+  { type: 'youtube', id: 'FbC3JCb6zSc', title: '高梁城南高校「失敗の日2024」' },
   { type: 'youtube', id: '880EKK8jFgY', title: '隠岐島前高校「失敗の日」ダイジェスト', note: '2023年10月13日・島根県立隠岐島前高校' },
 ];
