@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import BoothCard from '../../components/BoothCard.astro';
+import VideoGrid from '../../components/VideoGrid.astro';
 import EntryButton from '../../components/EntryButton.astro';
 import { event } from '../../config/event';
 import { getBooths } from '../../lib/content';
@@ -46,6 +47,7 @@ const links = [['Webサイト', d.website], ['Instagram', d.instagram], ['X', d.
           {d.experience && <section class="dsec"><h2>EXPERIENCE<small>ブースで体験できること</small></h2><p>{d.experience}</p></section>}
           {body && <section class="dsec"><h2>DETAIL<small>詳しく</small></h2><p>{body}</p></section>}
           {d.message && <section class="dsec"><h2>MESSAGE<small>来場者へのメッセージ</small></h2><p>{d.message}</p></section>}
+          {d.videos.length > 0 && <section class="dsec"><h2>MOVIE<small>動画</small></h2><VideoGrid videos={d.videos} /></section>}
           {d.gallery.length > 0 && (
             <section class="dsec"><h2>PHOTOS<small>活動写真</small></h2>
               <div class="gallery">{d.gallery.map((g: string) => <img src={href(`images/booths/${g}`)} alt="" loading="lazy" />)}</div>

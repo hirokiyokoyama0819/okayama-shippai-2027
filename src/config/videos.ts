@@ -6,7 +6,7 @@
  *  - title: 動画の見出し（必ず内容に合わせて直してください）
  *  - note: 補足（任意）
  */
-export type VideoItem = { type: 'youtube' | 'instagram'; id: string; title: string; note?: string };
+export type VideoItem = { type: 'youtube' | 'instagram'; id: string; title: string; note?: string; /** 再生開始位置（秒）。YouTubeのみ */ start?: number };
 
 export const videos: VideoItem[] = [
   { type: 'youtube', id: 'FbC3JCb6zSc', title: '高梁城南高校「失敗の日2024」' },

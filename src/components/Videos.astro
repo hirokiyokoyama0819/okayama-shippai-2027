@@ -1,5 +1,6 @@
 ---
 import { videos } from '../config/videos';
+import VideoGrid from './VideoGrid.astro';
 ---
 {videos.length > 0 && (
   <section class="section videos" id="videos" aria-labelledby="videos-h">
@@ -8,33 +9,7 @@ import { videos } from '../config/videos';
         <h2 class="sec-en" id="videos-h">Movie</h2>
         <p class="sec-jp">「失敗の日」をのぞいてみよう</p>
       </header>
-      <ul class="video-grid">
-        {videos.map((v, i) => (
-          <li class={`video-item video-item--${v.type} reveal`} style={`--d:${i * 0.1}s`}>
-            <div class={`video-frame video-frame--${v.type}`}>
-              <button
-                type="button"
-                class="video-play"
-                data-embed={v.type}
-                data-id={v.id}
-                data-title={v.title}
-                aria-label={`${v.title}を再生する`}
-              >
-                {v.type === 'youtube' && (
-                  <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
-                )}
-                <span class="video-badge" aria-hidden="true">{v.type === 'youtube' ? 'YouTube' : 'Instagram'}</span>
-                <span class="video-icon" aria-hidden="true"></span>
-              </button>
-            </div>
-            <p class="video-title">{v.title}</p>
-            {v.note && <p class="video-note">{v.note}</p>}
-            <a class="video-ext" href={v.type === 'youtube' ? `https://www.youtube.com/watch?v=${v.id}` : `https://www.instagram.com/reel/${v.id}/`} target="_blank" rel="noopener noreferrer">
-              {v.type === 'youtube' ? 'YouTubeで見る' : 'Instagramで見る'}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <VideoGrid videos={videos} />
     </div>
   </section>
 )}

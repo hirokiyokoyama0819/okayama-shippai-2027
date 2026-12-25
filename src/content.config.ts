@@ -14,6 +14,14 @@ const common = {
   instagram: z.string().default(''),
   x: z.string().default(''),
   gallery: z.array(z.string()).default([]),
+  /** 個別ページに載せる動画（YouTube / Instagram）。type・id・title は必須、note と start（秒）は任意 */
+  videos: z.array(z.object({
+    type: z.enum(['youtube', 'instagram']),
+    id: z.string(),
+    title: z.string(),
+    note: z.string().optional(),
+    start: z.number().optional(),
+  })).default([]),
   featured: z.boolean().default(false),
   published: z.boolean().default(false),
   order: z.number().default(999),
