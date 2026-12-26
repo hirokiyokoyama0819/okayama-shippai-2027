@@ -553,7 +553,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ===== スマホ調整: 日付シールが写真に隠れない / 失敗の種類を1画面に収める ===== */
 @media (max-width: 899px) {
-  .date-sticker { margin-top: 14px; width: clamp(200px, 58vw, 250px); }
+  .date-sticker { z-index: 3; justify-self: end; margin: -78px 0 0 0; width: clamp(104px, 30vw, 124px); }
+  .hero-photo figcaption { font-size: 13px; padding: 0 8px; }
 }
 @media (max-width: 700px) {
   .keywords { padding-block: 40px; }
