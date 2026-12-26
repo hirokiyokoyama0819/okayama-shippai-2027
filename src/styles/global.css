@@ -550,3 +550,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chair figcaption b { font-family: var(--f-jp); font-weight: 900; font-size: 26px; }
 .chair figcaption span { font-size: 14px; }
 @media (min-width: 900px) { .about-stage { grid-template-columns: 1.4fr 1fr; align-items: center; } .chair { justify-self: center; } }
+
+/* ===== スマホ調整: 日付シールが写真に隠れない / 失敗の種類を1画面に収める ===== */
+@media (max-width: 899px) {
+  .date-sticker { margin-top: 14px; width: clamp(200px, 58vw, 250px); }
+}
+@media (max-width: 700px) {
+  .keywords { padding-block: 40px; }
+  .keywords .wrap { margin-bottom: 18px; }
+  .kw-title { font-size: 26px; }
+  .kw-rows, .kw-toggle { display: none; }
+  .kw-static { display: flex; flex-wrap: wrap; gap: 10px 8px; margin: 0; padding-inline: 20px; list-style: none; }
+  .kw-static .kw-chip { font-size: 14px; border-width: 2px; padding: 0.2em 0.6em 0.25em; box-shadow: 2px 2px 0 var(--c-black); }
+}
